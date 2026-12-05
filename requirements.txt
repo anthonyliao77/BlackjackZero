@@ -1,0 +1,5 @@
+numpy==2.5.5
+matplotlib==3.11.2
+gymnasium==1.4.0
+seaborn==0.13.2
+tqdm==4.70.1
