@@ -39,13 +39,18 @@ class BlackjackAgent:
 
         self.training_error = []
 
-    def get_action(self, observation: tuple[int, int, bool]):
+    def get_action(
+        self,
+        observation: tuple[int, int, bool],
+        greedy: bool = False
+    ) -> int:
         """
         Returns the best action with probability (1 - epsilon)
         otherwise a random action with probability
-        epsilon to ensure exploration.
+        epsilon to ensure exploration. Greedy evaluation skips
+        exploration entirely.
         """
-        if np.random.random() < self.epsilon:
+        if not greedy and np.random.random() < self.epsilon:
             return self.game_env.action_space.sample()  # exploration
         return int(np.argmax(self.q_values[observation]))  # exploitation
 
