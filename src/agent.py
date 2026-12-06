@@ -32,7 +32,7 @@ class BlackjackAgent:
             lambda: np.zeros(game_env.action_space.n)
         )
         self.learning_rate = learning_rate
-        self.epsilon_initial = epsilon_initial
+        self.epsilon = epsilon_initial
         self.epsilon_decay = epsilon_decay
         self.epsilon_final = epsilon_final
         self.discount_factor = discount_factor
@@ -45,8 +45,8 @@ class BlackjackAgent:
         otherwise a random action with probability
         epsilon to ensure exploration.
         """
-        if np.random.random() < self.epsilon_initial:
-            return self.game_env.action_space.samples()  # exploration
+        if np.random.random() < self.epsilon:
+            return self.game_env.action_space.sample()  # exploration
         return int(np.argmax(self.q_values[observation]))  # exploitation
 
     def update_q(
@@ -62,7 +62,7 @@ class BlackjackAgent:
         Updates q-table by first performing bellman-equation,
         then computing TD error and finally update q-table with new value.
         """
-        q_next = (not game_finish) * max(self.q_values[next_observation])
+        q_next = (not game_finish) * np.max(self.q_values[next_observation])
 
         # temporal difference error
         temporal_difference = reward + self.discount_factor * q_next
@@ -78,7 +78,7 @@ class BlackjackAgent:
         """
         This function applies linear epsilon decay.
         """
-        self.epsilon_initial = max(
+        self.epsilon = max(
             self.epsilon_final,
-            self.epsilon_initial - self.epsilon_decay
+            self.epsilon - self.epsilon_decay
         )
