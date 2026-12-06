@@ -14,7 +14,7 @@ class BlackjackAgent:
         epsilon_initial: float,
         epsilon_decay: float,
         epsilon_final: float,
-        discount_factor: float = 1.0,
+        discount_factor: float
     ):
 
         """Initialize a Reinforcement Learning agent with an empty dictionary
