@@ -20,7 +20,7 @@ class QNetwork(nn.Module):
         self.hidden_layer = nn.Linear(128, 128)
         self.output_layer = nn.Linear(128, n_actions)
 
-    def forward(self, X):
-        X = F.relu(self.input_layer(X))
-        X = F.relu(self.hidden_layer(X))
-        return self.output_layer(X)
+    def forward(self, x):
+        x = F.relu(self.input_layer(x))
+        x = F.relu(self.hidden_layer(x))
+        return self.output_layer(x)
