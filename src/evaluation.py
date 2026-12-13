@@ -2,14 +2,26 @@
 This module contains the evaluation loop for the blackjack agent.
 """
 
+from typing import Protocol
+
 import numpy as np
 
-from src.agent import BlackjackAgent
 from src.blackjack import activate_env, create_game_env
 
 
+class ActionSelectingAgent(Protocol):
+    """Agent interface required for rendered evaluation."""
+
+    def get_action(
+        self,
+        observation: tuple[int, ...],
+        action_mask: np.ndarray | None = None,
+        greedy: bool = False,
+    ) -> int: ...
+
+
 def evaluate(
-    agent: BlackjackAgent,
+    agent: ActionSelectingAgent,
     n_episodes: int = 5,
     env_variant: str = "casino",
 ) -> None:

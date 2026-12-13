@@ -42,8 +42,8 @@ def create_game_env(
     raise ValueError(f"Unknown environment variant: {env_variant}")
 
 
-def activate_env(env):
+def activate_env(env, seed: int | None = None):
     """
     Starts a new episode of the environment.
     """
-    return env.reset()
+    return env.reset(seed=seed)
