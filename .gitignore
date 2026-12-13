@@ -4,3 +4,5 @@ __pycache__/
 /training_metrics.png
 /casino_blackjack_plan.md
 /dqn_plan.md
+/dqn_model.pt
+/dqn_training_metrics.png
