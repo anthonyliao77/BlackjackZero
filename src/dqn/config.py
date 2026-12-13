@@ -13,7 +13,7 @@ class DQNConfig:
     discount_factor: float = 1.0
     batch_size: int = 64
     replay_capacity: int = 100_000
-    hidden_sizes: tuple[int, ...] = (128, 128)
+    hidden_sizes: tuple[int, int] = (128, 128)
 
     epsilon_initial: float = 1.0
     epsilon_final: float = 0.05
@@ -35,8 +35,12 @@ class DQNConfig:
             raise ValueError("batch_size must be positive")
         if self.replay_capacity < self.batch_size:
             raise ValueError("replay_capacity must be at least batch_size")
-        if not self.hidden_sizes or any(size <= 0 for size in self.hidden_sizes):
-            raise ValueError("hidden_sizes must contain positive values")
+        if len(self.hidden_sizes) != 2 or any(
+            size <= 0 for size in self.hidden_sizes
+        ):
+            raise ValueError(
+                "hidden_sizes must contain exactly two positive values"
+            )
         if not 0.0 <= self.epsilon_final <= self.epsilon_initial <= 1.0:
             raise ValueError(
                 "epsilon values must satisfy 0 <= epsilon_final "
