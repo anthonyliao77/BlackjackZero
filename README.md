@@ -6,9 +6,11 @@ BlackjackZero trains on a custom Gymnasium environment with **double down** and 
 
 ## Results
 
-![Training metrics after 100,000 episodes](docs/training_metrics.png)
+### Tabular Q-learning
 
-The plot shows a 100,000-episode run:
+![Tabular training metrics after 100,000 episodes](docs/training_metrics.png)
+
+The plot shows a 100,000-episode tabular run:
 
 - Moving-average episode reward climbs from roughly `-0.5` to about `-0.05` to `-0.1`.
 - Per-hand win rate settles around **40-43%**.
@@ -17,7 +19,18 @@ The plot shows a 100,000-episode run:
 
 Per-hand win rate is not the same as expected value: pushes are not wins, while naturals pay `3:2` and doubled hands pay twice the unit bet. With a fixed unit bet, even near-optimal play still has a small negative expectation. This project is an RL exercise, not a casino-beating system.
 
-The screenshot above is the tabular baseline. DQN runs generate a separate `dqn_training_metrics.png` using the same metrics.
+### DQN
+
+![DQN training metrics after 100,000 episodes](docs/dqn_training_metrics.png)
+
+The DQN plot shows a 100,000-episode run with about 36,000 gradient updates:
+
+- Moving-average episode reward improves from roughly `-0.55` to about `-0.05` to `-0.1`, with more variance than the tabular run.
+- Per-hand win rate rises from roughly **28-30%** early in training and settles around **40-43%**.
+- Epsilon decays linearly from `1.0` to `0.05` over the first 50,000 episodes.
+- The moving-average TD error rises sharply early and then trends down toward roughly `0.64` by the end of training.
+
+The DQN's TD-error x-axis is **gradient updates**, not episodes, because the network is updated once every four environment steps. Results vary with random seed and hyperparameters.
 
 ## Project structure
 
@@ -26,7 +39,8 @@ The screenshot above is the tabular baseline. DQN runs generate a separate `dqn_
 ├── main.py                          # CLI, shared training loop, orchestration
 ├── requirements.txt                 # pinned dependencies
 ├── docs/
-│   └── training_metrics.png         # example tabular training run
+│   ├── training_metrics.png         # example tabular training run
+│   └── dqn_training_metrics.png     # example DQN training run
 ├── src/
 │   ├── agent.py                     # action-masked tabular Q-learning agent
 │   ├── blackjack.py                 # classic/casino environment factories
