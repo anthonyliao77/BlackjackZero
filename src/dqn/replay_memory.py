@@ -9,7 +9,9 @@ Transition = namedtuple('Transition', (
     'observation',
     'action',
     'next_observation',
-    'reward'
+    'reward',
+    'game_terminated',
+    'next_action_mask'
     )
 )
 
